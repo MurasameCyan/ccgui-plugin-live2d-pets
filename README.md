@@ -1,8 +1,10 @@
 # Live2D 运行模型
 
-本分支只维护模型运行资产及发布配置，与插件 `main` 分支分开。模型 ZIP 不是插件安装包，不包含 CMO3／CAN3、PSD／PSB、制作素材或验收文件。
+本分支维护模型运行资产、预览图及发布配置，与插件 `main` 分支分开。下方预览来自实际模型渲染，点击图片可查看原图。预览图不进入模型 ZIP；ZIP 不是插件安装包，不包含 CMO3／CAN3、PSD／PSB、制作素材或验收文件。
 
 ## gpt-little
+
+<a href="previews/gpt-little.png"><img src="previews/gpt-little.png" alt="gpt-little 模型预览：白发龙角角色与云朵伙伴" width="420"></a>
 
 [下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261128/gpt-little-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261128/gpt-little-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gpt-little-20261128)
 
@@ -27,6 +29,8 @@
 `SourceIdle`、`SourceThinking`、`SourceWaiting`、`SourceWorking` 保留完整源时间轴供手动预览；状态组使用循环区间，不自动串接入场段。发饰／腰饰弹簧已经烘焙，不保证任意动作切换时延续源运行器的物理状态。
 
 ## ds-h-v3
+
+<a href="previews/ds-h-v3.jpg"><img src="previews/ds-h-v3.jpg" alt="ds-h-v3 模型预览：待机、思考、等待、完成、失败、触摸、跳跃及两种工作姿态" width="100%"></a>
 
 [下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261128/ds-h-v3-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261128/ds-h-v3-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-ds-h-v3-20261128) · [插件与完整说明](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/main)
 
