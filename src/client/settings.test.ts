@@ -104,7 +104,7 @@ async function fillLocalDraft(container: ParentNode) {
 describe("pet settings model sources", () => {
   beforeEach(() => {
     vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => ({ FileReferences: { Motions: { Idle: [], TapHead: [] } } }) })));
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(null, { status: 404 })));
   });
 
   afterEach(async () => {
@@ -112,6 +112,155 @@ describe("pet settings model sources", () => {
     clearReactRuntime();
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it("imports sibling overrides only on Save and keeps them after reload", async () => {
+    const animationMap = { thinking: ["Thinking"], head: ["Done"], body: ["Done"] };
+    const spatialTap = { headMaxNy: 0.28, legMinNy: 0.7 };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(url.endsWith("plugin-animation-map.json") ? animationMap : spatialTap)));
+    const { container, savedModels, ctx, unmount } = await mountSettings();
+    await fillLocalDraft(container);
+    expect(savedModels()).toEqual([]);
+    await click(modelForm(container), "保存");
+    const saved = savedModels()[0]!;
+    expect(saved).toMatchObject({ animationMap, spatialTap });
+    await ctx.storage.set("config", { model: saved.id });
+    await act(async () => unmount());
+    const reloaded = new PetRuntime(ctx);
+    cleanups.push(() => reloaded.dispose());
+    await reloaded.ready;
+    expect(reloaded.snapshot().config.motionMap).toEqual(animationMap);
+    expect(reloaded.snapshot().config.spatialTap).toMatchObject(spatialTap);
+  });
+
+  it.each([LOCAL_MODEL, { ...LOCAL_MODEL, animationMap: {}, spatialTap: {} }])("preserves whole existing override blocks on re-browse", async (existing) => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(url.endsWith("plugin-animation-map.json")
+      ? { thinking: ["Thinking"], head: ["Done"] } : { legMinNy: 0.7 })));
+    const { container, grantFile, savedModels } = await mountSettings([existing]);
+    grantFile.mockResolvedValueOnce({ grantId: "replacement", path: "C:/other", relativePath: "Other.model3.json" });
+    await click(customRows(container), "修改");
+    await click(customRows(container), "浏览");
+    await click(customRows(container), "保存");
+    expect(savedModels()).toEqual([{
+      ...existing, modelUrl: "C:/other", directoryGrantId: "replacement", directoryPath: "Other.model3.json",
+    }]);
+  });
+
+  it("imports a missing block while preserving an existing animation map's omitted thinking slot", async () => {
+    const existing = { ...LOCAL_MODEL, spatialTap: undefined };
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(url.endsWith("plugin-animation-map.json")
+      ? { thinking: ["Thinking"], head: ["Done"] } : { legMinNy: 0.7 })));
+    const { container, savedModels, grantFile } = await mountSettings([existing]);
+    grantFile.mockResolvedValueOnce({ grantId: "grant", path: "C:/models", relativePath: "Pet/Pet.model3.json" });
+    await click(customRows(container), "修改");
+    await click(customRows(container), "浏览");
+    await click(customRows(container), "保存");
+    expect(savedModels()).toEqual([{ ...existing, spatialTap: { legMinNy: 0.7 } }]);
+    expect(savedModels()[0]!.animationMap).not.toHaveProperty("thinking");
+  });
+
+  it("reports a bad sidecar but still saves the model and the independent valid block", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => Response.json(url.endsWith("plugin-animation-map.json")
+      ? { head: "Done" } : { legMinNy: 0.7 })));
+    const { container, savedModels } = await mountSettings();
+    await fillLocalDraft(container);
+    expect(modelForm(container).textContent).toContain("plugin-animation-map.json");
+    await click(modelForm(container), "保存");
+    expect(savedModels()[0]).toMatchObject({ name: "New pet", spatialTap: { legMinNy: 0.7 } });
+    expect(savedModels()[0]).not.toHaveProperty("animationMap");
+  });
+
+  it("waits for sidecars before allowing Save", async () => {
+    const pending = deferred<Response>();
+    vi.stubGlobal("fetch", vi.fn((url: string) => url.endsWith("plugin-animation-map.json") ? pending.promise : Promise.resolve(new Response(null, { status: 404 }))));
+    const { container, savedModels } = await mountSettings();
+    await fillLocalDraft(container);
+    const save = [...modelForm(container).querySelectorAll("button")].find(button => button.textContent === "保存")!;
+    expect(save.disabled).toBe(true);
+    await click(modelForm(container), "保存");
+    expect(savedModels()).toEqual([]);
+    await act(async () => pending.resolve(Response.json({ head: ["Done"] })));
+    expect(save.disabled).toBe(false);
+    await click(modelForm(container), "保存");
+    expect(savedModels()[0]!.animationMap).toEqual({ head: ["Done"] });
+  });
+
+  it("does not mix late sidecar data from a previous selection into the latest draft", async () => {
+    const pending = deferred<Response>();
+    vi.stubGlobal("fetch", vi.fn((url: string) => url.includes("/first/") && url.endsWith("plugin-animation-map.json")
+      ? pending.promise
+      : Promise.resolve(url.endsWith("plugin-spatial-tap.json") ? new Response(null, { status: 404 }) : Response.json({ body: ["Second"] }))));
+    const { container, grantFile, savedModels } = await mountSettings();
+    grantFile.mockResolvedValueOnce({ grantId: "first", path: "C:/first", relativePath: "First.model3.json" })
+      .mockResolvedValueOnce({ grantId: "second", path: "C:/second", relativePath: "Second.model3.json" });
+    await type(container, "名称", "New pet");
+    await click(modelForm(container), "浏览");
+    await click(modelForm(container), "浏览");
+    await act(async () => pending.resolve(Response.json({ head: ["First"] })));
+    await click(modelForm(container), "保存");
+    expect(savedModels()[0]).toMatchObject({ directoryGrantId: "second", animationMap: { body: ["Second"] } });
+  });
+
+  it("keeps imported draft overrides when a subsequent picker is cancelled", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => url.endsWith("plugin-animation-map.json")
+      ? Response.json({ head: ["Done"] }) : new Response(null, { status: 404 })));
+    const { container, grantFile, savedModels } = await mountSettings();
+    await fillLocalDraft(container);
+    grantFile.mockResolvedValueOnce(null);
+    await click(modelForm(container), "浏览");
+    await click(modelForm(container), "保存");
+    expect(savedModels()[0]!.animationMap).toEqual({ head: ["Done"] });
+  });
+
+  it("drops a previous draft's sidecar fields when the next model has no sidecars", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => url.includes("/grant/") && url.endsWith("plugin-animation-map.json")
+      ? Response.json({ head: ["Done"] }) : new Response(null, { status: 404 })));
+    const { container, grantFile, savedModels } = await mountSettings();
+    await fillLocalDraft(container);
+    grantFile.mockResolvedValueOnce({ grantId: "plain", path: "C:/plain", relativePath: "Plain.model3.json" });
+    await click(modelForm(container), "浏览");
+    await click(modelForm(container), "保存");
+    expect(savedModels()[0]).toMatchObject({ directoryGrantId: "plain", directoryPath: "Plain.model3.json" });
+    expect(savedModels()[0]).not.toHaveProperty("animationMap");
+  });
+
+  it.each(["resolve", "reject"] as const)("ignores a cancelled editor's late sidecar %s", async (outcome) => {
+    const pending = deferred<Response>();
+    vi.stubGlobal("fetch", vi.fn((url: string) => url.endsWith("plugin-animation-map.json") ? pending.promise : Promise.resolve(new Response(null, { status: 404 }))));
+    const { container, savedModels } = await mountSettings([LOCAL_MODEL, REMOTE_MODEL]);
+    await click(customRows(container), "修改", 0);
+    await click(customRows(container), "浏览");
+    await cancelModelEdit(container);
+    await click(customRows(container), "修改", 1);
+    await act(async () => {
+      if (outcome === "resolve") pending.resolve(Response.json({ head: ["Late"] }));
+      else pending.reject(new Error("stale-sidecar-error"));
+    });
+    expect(container.textContent).not.toContain("stale-sidecar-error");
+    await click(customRows(container), "保存");
+    expect(savedModels()).toEqual([LOCAL_MODEL, REMOTE_MODEL]);
+  });
+
+  it("finishes reading the current draft when a later picker is cancelled", async () => {
+    const pending = deferred<Response>();
+    vi.stubGlobal("fetch", vi.fn((url: string) => url.endsWith("plugin-animation-map.json") ? pending.promise : Promise.resolve(new Response(null, { status: 404 }))));
+    const { container, grantFile, savedModels } = await mountSettings();
+    await fillLocalDraft(container);
+    grantFile.mockResolvedValueOnce(null);
+    await click(modelForm(container), "浏览");
+    await act(async () => pending.resolve(Response.json({ head: ["Done"] })));
+    await click(modelForm(container), "保存");
+    expect(savedModels()[0]).toMatchObject({ directoryPath: "Pet.model3.json", animationMap: { head: ["Done"] } });
+  });
+
+  it("does not persist sidecars that finish after the settings page unmounts", async () => {
+    const pending = deferred<Response>();
+    vi.stubGlobal("fetch", vi.fn((url: string) => url.endsWith("plugin-animation-map.json") ? pending.promise : Promise.resolve(new Response(null, { status: 404 }))));
+    const { container, savedModels, unmount } = await mountSettings();
+    await fillLocalDraft(container);
+    await act(async () => unmount());
+    await act(async () => pending.resolve(Response.json({ head: ["Late"] })));
+    expect(savedModels()).toEqual([]);
   });
 
   it.each(["Haru.model3.json", "Shizuku.model.json"])("fills an empty local draft from %s and waits for Save", async (relativePath) => {

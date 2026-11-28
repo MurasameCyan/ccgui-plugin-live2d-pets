@@ -13,6 +13,7 @@ import { parsePersonas, PERSONAS_TEMPLATE, type PersonasFileView } from "./perso
 import { DEFAULT_PERSONA_ID, type CustomPersonaDef } from "./persona-shared";
 import { type CustomModelEntry, type MotionMap, type SpatialTapConfig } from "./models";
 import { listBuiltinPresets, resolveModelLocation, resolveMotionMap, resolveSpatialTap } from "./models-host";
+import { readModelSidecars } from "./model-sidecars";
 
 
 export type PetState = "idle" | "thinking" | "error" | "done" | "waiting";
@@ -554,6 +555,10 @@ export class PetRuntime {
         { name: "JSON（含 model.json）", extensions: ["json"] },
       ],
     });
+  }
+
+  readModelSidecars(grant: AssetFileGrant, signal?: AbortSignal) {
+    return readModelSidecars(this.ctx.assets, grant, signal);
   }
 
   modelAssetUrl(entry: CustomModelEntry | string): string {

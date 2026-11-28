@@ -9,10 +9,13 @@ import {
 } from "../models";
 import { PERSONAS_TEMPLATE } from "../persona-shared";
 import { builtinPersonaOptions } from "./personas";
+import type { ModelSidecarResult } from "../model-sidecars";
 
 export interface PetSettingsProps { runtime: PetRuntime }
 
 const SIZE_WRITE_DEBOUNCE_MS = 120;
+interface SidecarDraft extends ModelSidecarResult { loading: boolean }
+const EMPTY_SIDECARS: SidecarDraft = { overrides: {}, errors: [], loading: false };
 
 const buttonStyle = {
   marginLeft: 6,
@@ -363,6 +366,7 @@ function ModelForm(props: {
   name: string;
   path: string;
   disabled: boolean;
+  sidecars: SidecarDraft;
   onNameChange: (value: string) => void;
   onBrowse: () => void;
   onSave: () => void;
@@ -394,7 +398,13 @@ function ModelForm(props: {
     }, props.path || "未选择模型"),
     createElement("span", { style: { display: "flex", gap: 6, paddingLeft: 8, borderLeft: "1px solid rgba(128,128,128,.3)" } },
       createElement("button", { type: "button", style: { ...buttonStyle, marginLeft: 0, whiteSpace: "nowrap" }, disabled: props.disabled, onClick: props.onBrowse }, "浏览"),
-      createElement("button", { type: "button", style: { ...buttonStyle, marginLeft: 0, whiteSpace: "nowrap" }, disabled: props.disabled, onClick: props.onSave }, "保存"),
+      createElement("button", { type: "button", style: { ...buttonStyle, marginLeft: 0, whiteSpace: "nowrap" }, disabled: props.disabled || props.sidecars.loading, onClick: props.onSave }, "保存"),
+    ),
+    (props.sidecars.loading || Object.keys(props.sidecars.overrides).length > 0 || props.sidecars.errors.length > 0) && createElement("div", {
+      role: "status", "aria-live": "polite", style: { gridColumn: "1 / -1", fontSize: 12, color: "#888" },
+    },
+      props.sidecars.loading ? "正在读取模型旁文件…" : Object.keys(props.sidecars.overrides).length > 0 && "已发现模型旁文件；保存时仅导入缺少的配置，已有配置保持不变。",
+      ...props.sidecars.errors.map((error) => createElement("div", { key: error, style: { color: "#b45309" } }, error)),
     ),
   );
 }
@@ -437,6 +447,9 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
   const [editUrl, setEditUrl] = useState("");
   const [editGrantId, setEditGrantId] = useState<string | undefined>(undefined);
   const [editDirectoryPath, setEditDirectoryPath] = useState("");
+  const [newSidecars, setNewSidecars] = useState<SidecarDraft>(EMPTY_SIDECARS);
+  const [editSidecars, setEditSidecars] = useState<SidecarDraft>(EMPTY_SIDECARS);
+  const sidecarReaders = useRef<{ new: AbortController | null; edit: AbortController | null }>({ new: null, edit: null });
   const writeQueue = useRef(Promise.resolve());
   const sizeWriteTimer = useRef<number | undefined>(undefined);
   const pendingSize = useRef<number | null>(null);
@@ -460,6 +473,10 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
       pendingSize.current = null;
       directoryRequests.current.new += 1;
       directoryRequests.current.edit += 1;
+      for (const target of ["new", "edit"] as const) {
+        sidecarReaders.current[target]?.abort();
+        sidecarReaders.current[target] = null;
+      }
     };
   }, [runtime]);
 
@@ -499,11 +516,22 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
   };
 
 
+  const clearSidecars = (target: "new" | "edit"): void => {
+    sidecarReaders.current[target]?.abort();
+    sidecarReaders.current[target] = null;
+    (target === "new" ? setNewSidecars : setEditSidecars)(EMPTY_SIDECARS);
+  };
+
   const pickModelFile = (target: "new" | "edit"): void => {
     const request = ++directoryRequests.current[target];
     setNotice(null);
-    void runtime.grantFile().then((grant) => {
+    void runtime.grantFile().then(async (grant) => {
       if (directoryRequests.current[target] !== request || grant === null) return;
+      sidecarReaders.current[target]?.abort();
+      const reader = new AbortController();
+      sidecarReaders.current[target] = reader;
+      const setSidecars = target === "new" ? setNewSidecars : setEditSidecars;
+      setSidecars({ ...EMPTY_SIDECARS, loading: true });
       const name = grant.relativePath.replace(/(?:\.model3?)?\.json$/i, "");
       if (target === "new") {
         setNewName((current) => current.trim() ? current : name);
@@ -516,6 +544,9 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
         setEditUrl(grant.path);
         setEditDirectoryPath(grant.relativePath);
       }
+      const result = await runtime.readModelSidecars(grant, reader.signal);
+      if (sidecarReaders.current[target] !== reader) return;
+      setSidecars({ ...result, loading: false });
     }).catch((error) => {
       if (directoryRequests.current[target] !== request) return;
       setNotice(`本地模型选择失败：${error instanceof Error ? error.message : String(error)}`);
@@ -535,22 +566,25 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
   };
 
   const addModel = (): void => {
+    if (newSidecars.loading) return;
     const candidate = modelEntry(newCustomModelId(), newName, newUrl, newGrantId, newDirectoryPath);
     if (!candidate || !modelIsAllowed(candidate)) {
       if (!candidate) setNotice("请填写名称并浏览选择模型文件。");
       return;
     }
-    saveModels((current) => [...current, candidate]);
+    saveModels((current) => [...current, { ...candidate, ...newSidecars.overrides }]);
     directoryRequests.current.new += 1;
     setNewName("");
     setNewUrl("");
     setNewGrantId(undefined);
     setNewDirectoryPath("");
+    clearSidecars("new");
     setNotice(null);
   };
 
   const beginEdit = (entry: CustomModelEntry): void => {
     directoryRequests.current.edit += 1;
+    clearSidecars("edit");
     setEditId(entry.id);
     setEditName(entry.name);
     setEditUrl(entry.modelUrl);
@@ -560,10 +594,12 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
 
   const cancelEdit = (): void => {
     directoryRequests.current.edit += 1;
+    clearSidecars("edit");
     setEditId(null);
   };
 
   const saveEdit = (): void => {
+    if (editSidecars.loading) return;
     if (!editId || !editCandidate || !modelIsAllowed(editCandidate)) {
       if (!editId || !editCandidate) setNotice("请填写名称并浏览选择模型文件。");
       return;
@@ -571,6 +607,8 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
     saveModels((current) => current.map((entry) => {
       if (entry.id !== editId) return entry;
       const updated: CustomModelEntry = { ...entry, ...editCandidate };
+      if (updated.animationMap === undefined && editSidecars.overrides.animationMap !== undefined) updated.animationMap = editSidecars.overrides.animationMap;
+      if (updated.spatialTap === undefined && editSidecars.overrides.spatialTap !== undefined) updated.spatialTap = editSidecars.overrides.spatialTap;
       if (!editCandidate.directoryGrantId) {
         delete updated.directoryGrantId;
         delete updated.directoryPath;
@@ -667,6 +705,7 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
         name: editName,
         path: modelDisplayPath(editUrl, editGrantId, editDirectoryPath),
         disabled: !writable,
+        sidecars: editSidecars,
         onNameChange: setEditName,
         onBrowse: () => pickModelFile("edit"),
         onSave: saveEdit,
@@ -701,6 +740,7 @@ export function PetSettingsSection(props: PetSettingsProps): ReactNode {
         name: newName,
         path: modelDisplayPath(newUrl, newGrantId, newDirectoryPath),
         disabled: !writable,
+        sidecars: newSidecars,
         onNameChange: setNewName,
         onBrowse: () => pickModelFile("new"),
         onSave: addModel,

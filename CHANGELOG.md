@@ -26,6 +26,8 @@
 
 ### Added
 
+- Discover local model sibling `plugin-animation-map.json` and `plugin-spatial-tap.json` after Browse, validate their fields, and import missing override blocks only on Save. Preserve existing blocks, isolate invalid files, and discard stale reads when changing or cancelling drafts.
+
 - Distribute ds-h-v3 runtime assets on a separate `models` branch, with a CI-generated ZIP and SHA-256 checksum in an independent, non-latest model release. Editor projects and source artwork are excluded.
 - Drag the developer debug panel independently by its title bar. Its position is
   persisted separately from the pet coordinates, survives reopening and reloads,
