@@ -1,2 +1,3 @@
 * text=auto eol=lf
 ds-h-v3/** -text
+gpt-little/** -text

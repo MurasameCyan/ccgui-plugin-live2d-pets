@@ -1,0 +1,10 @@
+{
+  "idle": ["Idle"],
+  "waiting": ["Waiting"],
+  "done": ["Done"],
+  "error": ["Failed"],
+  "head": ["Done"],
+  "arm": ["Done"],
+  "body": ["Done"],
+  "leg": ["Done"]
+}

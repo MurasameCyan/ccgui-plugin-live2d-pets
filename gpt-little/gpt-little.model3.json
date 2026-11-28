@@ -1,0 +1,125 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "gpt-little.moc3",
+    "Textures": [
+      "gpt-little.2048/texture_00.png"
+    ],
+    "DisplayInfo": "gpt-little.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "motions/idle-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceIdle": [
+        {
+          "File": "motions/idle.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Thinking": [
+        {
+          "File": "motions/think-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceThinking": [
+        {
+          "File": "motions/think.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Waiting": [
+        {
+          "File": "motions/wait-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceWaiting": [
+        {
+          "File": "motions/wait.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Done": [
+        {
+          "File": "motions/done.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Failed": [
+        {
+          "File": "motions/error.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Working": [
+        {
+          "File": "motions/work-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceWorking": [
+        {
+          "File": "motions/work.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "face",
+      "Name": "Head"
+    },
+    {
+      "Id": "topwear",
+      "Name": "Body"
+    },
+    {
+      "Id": "hand_front",
+      "Name": "Arm"
+    }
+  ]
+}

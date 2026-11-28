@@ -4,6 +4,7 @@
 !/.gitignore
 !/README.md
 !/ds-h-v3/
+!/gpt-little/
 
 *.cmo3
 *.cmo3.*

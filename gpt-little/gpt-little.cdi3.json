@@ -1,0 +1,157 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "Head turn X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "Head nod (-1 down, +1 up)"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "Head tilt"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "Eye L open"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "Eye R open"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "Gaze X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "Gaze Y (+1 up)"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "Brow L (-1 down/frown, +1 raised)"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "Brow R (-1 down/frown, +1 raised)"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "Mouth form (-1 wide i/e, 0 a, +1 round u/o)"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "Mouth open"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "Body sway (turn about the feet)"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "Breath"
+		},
+		{
+			"Id": "ParamHairSwing",
+			"GroupId": "",
+			"Name": "Hair sway"
+		},
+		{
+			"Id": "ParamWingFlap",
+			"GroupId": "",
+			"Name": "Wing flap"
+		},
+		{
+			"Id": "ParamTailSwing",
+			"GroupId": "",
+			"Name": "Tail sway"
+		},
+		{
+			"Id": "ParamEyeSmile",
+			"GroupId": "",
+			"Name": "Happy closed eyes (with eye open 0)"
+		},
+		{
+			"Id": "ParamMouthEmote",
+			"GroupId": "",
+			"Name": "Mouth emote (-1 frown, +1 smile)"
+		},
+		{
+			"Id": "ParamHairAccessory",
+			"GroupId": "",
+			"Name": "Hair rose + tassel swing"
+		},
+		{
+			"Id": "ParamWaistAccessory",
+			"GroupId": "",
+			"Name": "Waist rosettes + tassels + ankle tassels swing"
+		},
+		{
+			"Id": "ParamHemSwing",
+			"GroupId": "",
+			"Name": "Dress / sleeve hem sway"
+		},
+		{
+			"Id": "ParamHairAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Hair tassel spring (driven by motion)"
+		},
+		{
+			"Id": "ParamWaistAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Waist + ankle tassels spring (driven by motion)"
+		},
+		{
+			"Id": "ParamCloudX",
+			"GroupId": "",
+			"Name": "Cloud move X (+-70px)"
+		},
+		{
+			"Id": "ParamCloudY",
+			"GroupId": "",
+			"Name": "Cloud move Y (+1 up 30px, -1 down 55px)"
+		},
+		{
+			"Id": "ParamCloudTilt",
+			"GroupId": "",
+			"Name": "Cloud tilt"
+		},
+		{
+			"Id": "ParamCloudSquash",
+			"GroupId": "",
+			"Name": "Cloud squash (-1 flat, +1 tall)"
+		},
+		{
+			"Id": "ParamCloudSpin",
+			"GroupId": "",
+			"Name": "Cloud spin (0..1 = one turn)"
+		},
+		{
+			"Id": "ParamCloudEyeOpen",
+			"GroupId": "",
+			"Name": "Cloud eyes open"
+		},
+		{
+			"Id": "ParamCloudHappy",
+			"GroupId": "",
+			"Name": "Cloud happy eyes (with eyes closed)"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": []
+}
