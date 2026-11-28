@@ -58,8 +58,9 @@ jobs:
 
       - uses: softprops/action-gh-release@v2
         with:
-          # Promote manually after release-asset and marketplace smoke checks.
+          # Promote manually after verifying the full assets and merged marketplace registration.
           make_latest: false
+          prerelease: true
           files: |
             release/manifest.json
             release/main.js
