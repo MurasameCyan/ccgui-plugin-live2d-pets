@@ -4,7 +4,7 @@ on:
   push:
     branches: [models]
     paths:
-      - 'gpt-little/**'
+      - 'ds-h-v3/**'
       - '.github/workflows/model-release.yml'
 
 permissions:
@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  MODEL_NAME: gpt-little
-  MODEL_RELEASE: model-gpt-little-20261128
+  MODEL_NAME: ds-h-v3
+  MODEL_RELEASE: model-ds-h-v3-20261128
 
 jobs:
   publish:
@@ -41,9 +41,12 @@ jobs:
               raise SystemExit('Runtime assets must not contain symlinks')
           model = json.loads((root / entry).read_text(encoding='utf-8'))
           refs = model['FileReferences']
-          if set(refs) != {'Moc', 'Textures', 'DisplayInfo', 'Motions'}:
+          required_refs = {'Moc', 'Textures', 'DisplayInfo', 'Motions'}
+          if not required_refs <= set(refs) or set(refs) - required_refs - {'Physics'}:
               raise SystemExit('Review the changed model file-reference schema before publishing')
           expected = {entry, refs['Moc'], refs['DisplayInfo'], *refs['Textures']}
+          if 'Physics' in refs:
+              expected.add(refs['Physics'])
           expected.update(motion['File'] for group in refs['Motions'].values() for motion in group)
           suffixes = ('.model3.json', '.moc3', '.png', '.physics3.json', '.cdi3.json', '.motion3.json')
           for name in expected:

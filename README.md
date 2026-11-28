@@ -28,15 +28,18 @@
 
 ## ds-h-v3
 
-[下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261018/ds-h-v3-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261018/ds-h-v3-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-ds-h-v3-20261018) · [插件与完整说明](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/main)
+[下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261128/ds-h-v3-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261128/ds-h-v3-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-ds-h-v3-20261128) · [插件与完整说明](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/main)
 
-ds-h-v3 运行包由 GitHub Actions 生成，解压后共 **30 个文件、40,868,786 字节（38.98 MiB）**：
+ds-h-v3 运行包由 GitHub Actions 生成，解压后共 **32 个文件，约 40.8 MB**：
 
 - `ds-h-v3.model3.json` 模型入口。
 - `ds-h-v3.moc3` 编译后的模型。
 - `ds-h-v3.4096/` 中的 12 张贴图。
 - `motions/` 中的 14 个动作文件。
 - 物理配置与参数显示信息。
+- `plugin-animation-map.json` 与 `plugin-spatial-tap.json` 两份配置旁文件。
+
+本次发布包含已完成的后发连续性、Done 皇冠及鞋子贴合修正，仅同步 MOC3 和一张图集；动作、物理、歌词及其余运行资产保持原样。[2026-10-18 旧版](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-ds-h-v3-20261018)保留，不覆盖。
 
 **不包含 CMO/CMO3、CAN3、PSD/PSB 源工程、制作素材、验证文件，也不包含插件或 Cubism Editor。** ZIP 是模型包，不是插件安装包。发布时校验全部入口引用，缺失文件或额外文件都会阻止打包。
 
@@ -45,9 +48,10 @@ ds-h-v3 运行包由 GitHub Actions 生成，解压后共 **30 个文件、40,86
 1. 下载 ZIP，解压并保留完整的 `ds-h-v3/` 目录，不要只复制入口文件。
 2. 安装并启用 [Live2D 桌宠插件](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/latest)。
 3. 在插件「我的模型」中授权解压后的 `ds-h-v3/` 目录，入口填写 `ds-h-v3.model3.json`。
-4. 思考槽位仅选择 `Working`，摸身体选择 `TapJump`，完成选择 `Done`；腿上沿设为 `0.82`。详见[中文 README](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/blob/main/README.md#配置自己的模型)与 [English README](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/blob/main/README.en.md#mapping-the-showcase-model)。
+4. 将两份旁文件的对象分别应用到模型条目的 `animationMap` / `spatialTap`：身体点击使用 `TapJump`（单跳／双跳），头／手／腿分别使用 `TapHead` / `TapArm` / `TapLeg`，完成使用 `Done`，腿上沿为 `0.82`。支持旁文件导入的插件可自动应用；1.0.16 需在「打开配置文件」中手工合入，并禁用再启用插件。
+5. 映射故意不含 `thinking`，沿用默认 Thinking → Working（约 30 秒）及同一工作变体循环。删除旧的 `thinking` 覆盖项，勿将多组选项当作顺序列表；希望直接进入工作姿态时可设为 `["Working"]`。两种工作姿态含循环歌词文本，没有音频。
 
-模型 Release 使用独立的 `model-<name>-<date>` 标签，不替换插件的 latest 发行版。更新运行文件时须在发布工作流中选择目标模型路径及 `MODEL_NAME`，设置新的 `MODEL_RELEASE` 标签并同步该模型的引用校验；已发布版本不覆盖。
+模型 Release 使用独立的 `model-<name>-<date>` 标签，不替换插件的 latest 发行版。更新运行文件时须在发布工作流中选择目标模型路径及 `MODEL_NAME`，设置新的 `MODEL_RELEASE` 标签；校验支持可选物理文件及两份配置旁文件。已发布版本不覆盖。
 
 ## 许可边界
 
@@ -55,4 +59,4 @@ ds-h-v3 运行包由 GitHub Actions 生成，解压后共 **30 个文件、40,86
 
 ## English
 
-This branch distributes runtime models separately from the plugin. **gpt-little** contains 16 files, including ten motion clips and two plugin configuration sidecars; its entry is `gpt-little/gpt-little.model3.json`. For plugin 1.0.16, apply the sidecars manually and leave `animationMap.thinking` unset to retain the default Thinking-to-Working transition after about 30 seconds. **ds-h-v3** remains available through its existing release and contains 30 runtime files. No editor projects, source artwork, validation files, plugin installation files, or Cubism Editor are included. The plugin license does not automatically license the model artwork.
+This branch distributes runtime models separately from the plugin. **gpt-little** contains 16 files, including ten motion clips and two plugin configuration sidecars; its entry is `gpt-little/gpt-little.model3.json`. **ds-h-v3** now contains 32 files, including two sidecars, with body taps mapped to `TapJump` and the leg threshold set to `0.82`. Its existing hair/Done alignment fixes are included; the older release remains available. For plugin 1.0.16, apply the sidecars manually and leave `animationMap.thinking` unset to retain the default Thinking-to-Working transition after about 30 seconds. No editor projects, source artwork, validation files, plugin installation files, or Cubism Editor are included. The plugin license does not automatically license the model artwork.
