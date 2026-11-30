@@ -4,15 +4,31 @@
 
 ## gpt-little
 
-<a href="previews/gpt-little.png"><img src="previews/gpt-little.png" alt="gpt-little 模型预览：白发龙角角色与云朵伙伴" width="420"></a>
+<a href="https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gpt-little-20261130/previews/gpt-little.png"><img src="https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gpt-little-20261130/previews/gpt-little.png" alt="gpt-little 分块版：待机、眨眼、思考、等待、完成和工作姿态" width="720"></a>
 
-[下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261128/gpt-little-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261128/gpt-little-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gpt-little-20261128)
+[下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261130/gpt-little-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261130/gpt-little-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gpt-little-20261130)
 
-白发龙角桌宠，附云朵伙伴。运行包共 **16 个文件，约 6.5 MB**：模型入口、MOC3、一张 2048 图集、参数显示信息、十个动作文件及两份插件配置旁文件。ZIP 由 GitHub Actions 校验并生成。
+白发龙角桌宠，附云朵伙伴。2026-11-30 分块版含 **147 个 ArtMesh**，保留原动作、眼部差分和云朵响应，并修复分块切口的纹理采样暗线。运行包共 **16 个文件，30.94 MB**：模型入口、MOC3、一张 4096 图集、参数显示信息、十个动作文件及两份插件配置旁文件。
 
-### 导入与动作绑定
+## gemini-little
 
-1. 解压并保留完整 `gpt-little/` 目录，在插件「我的模型」中浏览并选择 `gpt-little.model3.json`；名称填写 `gpt-little`。
+<a href="https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gemini-little-20261130/previews/gemini-little.png"><img src="https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gemini-little-20261130/previews/gemini-little.png" alt="gemini-little 分块版：待机、眨眼、思考、等待、完成和工作姿态" width="720"></a>
+
+[下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gemini-little-20261130/gemini-little-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gemini-little-20261130/gemini-little-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gemini-little-20261130)
+
+紫发猫耳桌宠，附星星伙伴。2026-11-30 分块版含 **137 个 ArtMesh**，保留原动作、眨眼、笑眼及星星显隐，修复分块采样切口。运行包共 **16 个文件，24.95 MB**，含一张 2048 图集、十个动作文件及两份配置旁文件。
+
+## claude-little
+
+<a href="https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-claude-little-20261130/previews/claude-little.png"><img src="https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-claude-little-20261130/previews/claude-little.png" alt="claude-little 新版：待机、思考、等待、完成、失败和翻书工作姿态" width="720"></a>
+
+[下载运行包 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-claude-little-20261130/claude-little-runtime.zip) · [SHA-256 校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-claude-little-20261130/claude-little-runtime.sha256) · [模型发布页](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-claude-little-20261130)
+
+橙发读书桌宠。发布的是 2026-11-29 已完成的新版材质移植，含 **95 个 Drawable**、新版眼部差分和离散翻书；不是 GPT / Gemini 的本轮分块版。运行包共 **16 个文件，11.75 MB**，含一张 4096 图集、十个动作文件及两份配置旁文件。
+
+## 三个 little 模型的导入与动作绑定
+
+1. 解压并保留完整的同名模型目录，在插件「我的模型」中浏览并选择 `<模型名>.model3.json`，例如 `claude-little/claude-little.model3.json`。上述容量均为解压后字节数的十进制近似，ZIP 由 GitHub Actions 校验并生成。
 2. 插件 1.0.16 需将 `plugin-animation-map.json`、`plugin-spatial-tap.json` 的对象分别填入该模型条目的 `animationMap`、`spatialTap`，保留 ID、目录授权等其他字段。旁文件不会被此版本自动加载。支持旁文件导入的更新版本可在浏览模型时自动应用。
 3. **不要保留旧的 `animationMap.thinking` 覆盖项**：默认任务开始播 Thinking，持续约 30 秒后进入 Working 并循环。显式设置 `["Thinking"]` 会禁止该阶段切换；多组候选也不是顺序播放列表。若希望任务开始即工作，可显式设置 `"thinking": ["Working"]`。
 4. 直接修改 `custom-models.jsonc` 后，禁用再启用插件读取新配置；不要卸载，也不必重启 CC GUI。
@@ -26,7 +42,9 @@
 | 完成／失败 | Done／Failed，单次播放 |
 | 摸头／手／身体／腿 | Done，结束后恢复状态动作 |
 
-`SourceIdle`、`SourceThinking`、`SourceWaiting`、`SourceWorking` 保留完整源时间轴供手动预览；状态组使用循环区间，不自动串接入场段。发饰／腰饰弹簧已经烘焙，不保证任意动作切换时延续源运行器的物理状态。
+三款模型均保留六条完整源动作及四条循环动作，共十个 motion3。`SourceIdle`、`SourceThinking`、`SourceWaiting`、`SourceWorking` 保留完整源时间轴供手动预览；状态组使用循环区间，不自动串接入场段。源饰物响应已经烘焙，不保证任意动作切换时延续源运行器的物理状态。
+
+GPT / Gemini 分别核对 1,097,463 / 542,292 个非透明源像素中心，漏覆盖均为 0；最终分块运行版各完成十动作实播、四部位互动恢复及状态切换检查。Claude 使用既有新版验收，不宣称已完成同口径的逐像素覆盖检查。三款均不宣称任意参数组合逐像素一致或零翻折。预览为实际模型的选定姿态，不是连续动作录像。
 
 ## ds-h-v3
 
@@ -63,4 +81,4 @@ ds-h-v3 运行包由 GitHub Actions 生成，解压后共 **32 个文件，约 4
 
 ## English
 
-This branch distributes runtime models separately from the plugin. **gpt-little** contains 16 files, including ten motion clips and two plugin configuration sidecars; its entry is `gpt-little/gpt-little.model3.json`. **ds-h-v3** now contains 32 files, including two sidecars, with body taps mapped to `TapJump` and the leg threshold set to `0.82`. Its existing hair/Done alignment fixes are included; the older release remains available. For plugin 1.0.16, apply the sidecars manually and leave `animationMap.thinking` unset to retain the default Thinking-to-Working transition after about 30 seconds. No editor projects, source artwork, validation files, plugin installation files, or Cubism Editor are included. The plugin license does not automatically license the model artwork.
+This branch distributes runtime models separately from the plugin. The 2026-11-30 releases include **gpt-little** (147 split meshes, 30.94 MB), **gemini-little** (137 split meshes, 24.95 MB), and **claude-little** (the updated eye/book model, 95 drawables, 11.75 MB). Each contains 16 runtime/configuration files: six full-source clips, four loop clips, and two sidecars. Sizes are unpacked decimal MB. GPT and Gemini retain their authored geometry while using corrected seam-sampling textures; Claude is not a new split-PSD revision. The previews show selected actual rendered poses, not continuous playback. **ds-h-v3** remains unchanged at its 2026-11-28 release. On plugin 1.0.16, apply sidecars manually and leave `animationMap.thinking` unset for the default transition to Working after about 30 seconds; versions with sidecar import can discover missing configuration blocks when browsing the entry. Existing override blocks are preserved. Runtime ZIPs are generated by GitHub Actions and exclude previews, editor projects, source artwork, validation files, and the plugin itself. Model releases do not replace the plugin's Latest release. The plugin's MIT license does not automatically license model artwork. Finite validation does not establish zero folds or pixel identity across arbitrary parameter combinations.

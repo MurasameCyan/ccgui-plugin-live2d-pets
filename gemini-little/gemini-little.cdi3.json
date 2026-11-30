@@ -1,0 +1,202 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "Head turn X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "Head nod (-1 down, +1 up)"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "Head tilt"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "Eye L open (screen left, red)"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "Eye R open (screen right, gold)"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "Gaze X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "Gaze Y (+1 up)"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "Brow L (-1 down/frown, +1 raised)"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "Brow R (-1 down/frown, +1 raised)"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "Mouth form (-1 wide i/e, 0 a, +1 round u/o)"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "Mouth open"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "Body sway (turn about the feet)"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "Breath"
+		},
+		{
+			"Id": "ParamEyeSmile",
+			"GroupId": "",
+			"Name": "Happy closed eyes ^^ (with eye open 0)"
+		},
+		{
+			"Id": "ParamMouthEmote",
+			"GroupId": "",
+			"Name": "Mouth emote (-1 frown, 0 neutral vowels, +1 smile; default 1 = her open smile)"
+		},
+		{
+			"Id": "ParamHairSwing",
+			"GroupId": "",
+			"Name": "Hair sway"
+		},
+		{
+			"Id": "ParamHemSwing",
+			"GroupId": "",
+			"Name": "Skirt frills + long sleeve tails sway"
+		},
+		{
+			"Id": "ParamEarL",
+			"GroupId": "",
+			"Name": "Ear L (screen left): +1 twitch in, -1 flatten"
+		},
+		{
+			"Id": "ParamEarR",
+			"GroupId": "",
+			"Name": "Ear R (screen right): +1 twitch in, -1 flatten"
+		},
+		{
+			"Id": "ParamTailSwing",
+			"GroupId": "",
+			"Name": "Tail swish (pendulum about the root)"
+		},
+		{
+			"Id": "ParamTailPhysics",
+			"GroupId": "",
+			"Name": "Tail spring (driven by motion)"
+		},
+		{
+			"Id": "ParamArmWave",
+			"GroupId": "",
+			"Name": "Outstretched hand wave (shoulder/elbow)"
+		},
+		{
+			"Id": "ParamHandWiggle",
+			"GroupId": "",
+			"Name": "Peace-sign hand wiggle"
+		},
+		{
+			"Id": "ParamHairAccessory",
+			"GroupId": "",
+			"Name": "Star hair ornament + dangle swing"
+		},
+		{
+			"Id": "ParamWaistAccessory",
+			"GroupId": "",
+			"Name": "Waist chain / crystal star / purple bow ribbon swing"
+		},
+		{
+			"Id": "ParamDangleAccessory",
+			"GroupId": "",
+			"Name": "Sleeve star dangles + ankle star charms swing"
+		},
+		{
+			"Id": "ParamHairAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Hair ornament spring (driven by motion)"
+		},
+		{
+			"Id": "ParamWaistAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Waist ornaments spring (driven by motion)"
+		},
+		{
+			"Id": "ParamDangleAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Sleeve / ankle dangles spring (driven by motion)"
+		},
+		{
+			"Id": "ParamStarX",
+			"GroupId": "",
+			"Name": "Star move X (+-400px; -1 toward her)"
+		},
+		{
+			"Id": "ParamStarY",
+			"GroupId": "",
+			"Name": "Star move Y (+1 up 320px, -1 down 400px)"
+		},
+		{
+			"Id": "ParamStarTilt",
+			"GroupId": "",
+			"Name": "Star tilt"
+		},
+		{
+			"Id": "ParamStarSpin",
+			"GroupId": "",
+			"Name": "Star spin (0..1 = one turn)"
+		},
+		{
+			"Id": "ParamStarSquash",
+			"GroupId": "",
+			"Name": "Star squash (-1 flat, +1 tall)"
+		},
+		{
+			"Id": "ParamStarGlow",
+			"GroupId": "",
+			"Name": "Star glow (-1 dim, +1 bright twinkle)"
+		},
+		{
+			"Id": "ParamSparkOrbit",
+			"GroupId": "",
+			"Name": "Sparkles orbit phase (0..2 = two laps)"
+		},
+		{
+			"Id": "ParamSparkShow",
+			"GroupId": "",
+			"Name": "Sparkles size (0 hidden .. 1 full)"
+		},
+		{
+			"Id": "ParamSparkVisible",
+			"GroupId": "",
+			"Name": "Source stepped sparkle visibility"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "input-cubism-packed.psd"
+		}
+	]
+}

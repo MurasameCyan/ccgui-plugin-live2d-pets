@@ -150,8 +150,33 @@
 			"Id": "ParamCloudHappy",
 			"GroupId": "",
 			"Name": "Cloud happy eyes (with eyes closed)"
+		},
+		{
+			"Id": "ParamEyeLState",
+			"GroupId": "",
+			"Name": "Eye L discrete state (integer only; synchronize raw eye controls)"
+		},
+		{
+			"Id": "ParamEyeRState",
+			"GroupId": "",
+			"Name": "Eye R discrete state (integer only; synchronize raw eye controls)"
+		},
+		{
+			"Id": "ParamEyeLCreaseOpacity",
+			"GroupId": "",
+			"Name": "ParamEyeLCreaseOpacity"
+		},
+		{
+			"Id": "ParamEyeRCreaseOpacity",
+			"GroupId": "",
+			"Name": "ParamEyeRCreaseOpacity"
 		}
 	],
 	"ParameterGroups": [],
-	"Parts": []
+	"Parts": [
+		{
+			"Id": "Part",
+			"Name": "input-cubism-packed.psd"
+		}
+	]
 }

@@ -1,0 +1,114 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "claude-little.moc3",
+    "Textures": [
+      "claude-little.4096/texture_00.png"
+    ],
+    "DisplayInfo": "claude-little.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "runtime-motions/idle-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceIdle": [
+        {
+          "File": "runtime-motions/idle.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Thinking": [
+        {
+          "File": "runtime-motions/think-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceThinking": [
+        {
+          "File": "runtime-motions/think.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Waiting": [
+        {
+          "File": "runtime-motions/wait-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceWaiting": [
+        {
+          "File": "runtime-motions/wait.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Done": [
+        {
+          "File": "runtime-motions/done.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Failed": [
+        {
+          "File": "runtime-motions/error.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ],
+      "Working": [
+        {
+          "File": "runtime-motions/work-loop.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0,
+          "CCGUI": {
+            "Loop": true
+          }
+        }
+      ],
+      "SourceWorking": [
+        {
+          "File": "runtime-motions/work.motion3.json",
+          "FadeInTime": 0,
+          "FadeOutTime": 0
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": []
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "face",
+      "Name": "Head"
+    }
+  ]
+}

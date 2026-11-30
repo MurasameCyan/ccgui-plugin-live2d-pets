@@ -1,3 +1,5 @@
 * text=auto eol=lf
 ds-h-v3/** -text
 gpt-little/** -text
+gemini-little/** -text
+claude-little/** -text

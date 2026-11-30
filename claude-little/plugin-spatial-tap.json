@@ -1,0 +1,11 @@
+{
+  "headMaxNy": 0.27,
+  "headMinNx": 0.35,
+  "headMaxNx": 0.7,
+  "armMinNy": 0.27,
+  "legMinNy": 0.8,
+  "bodyMinNx": 0.46,
+  "bodyMaxNx": 0.57,
+  "armLeftMinNx": 0.26,
+  "armRightMaxNx": 0.78
+}

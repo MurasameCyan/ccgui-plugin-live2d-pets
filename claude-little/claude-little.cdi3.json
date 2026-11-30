@@ -1,0 +1,152 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "",
+			"Name": "Head turn X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "",
+			"Name": "Head nod (-1 down, +1 up)"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "",
+			"Name": "Head tilt"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "",
+			"Name": "Eye L open"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "",
+			"Name": "Eye R open"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "",
+			"Name": "Gaze X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "",
+			"Name": "Gaze Y (+1 up)"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "",
+			"Name": "Brow L (-1 down/frown, +1 raised)"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "",
+			"Name": "Brow R (-1 down/frown, +1 raised)"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "",
+			"Name": "Mouth form (-1 wide i/e, 0 a, +1 round u/o)"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "",
+			"Name": "Mouth open"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "",
+			"Name": "Body sway (turn about the feet)"
+		},
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "Breath"
+		},
+		{
+			"Id": "ParamEyeSmile",
+			"GroupId": "",
+			"Name": "Happy closed eyes (with eye open 0)"
+		},
+		{
+			"Id": "ParamMouthEmote",
+			"GroupId": "",
+			"Name": "Mouth emote (-1 frown, +1 smile)"
+		},
+		{
+			"Id": "ParamHairSwing",
+			"GroupId": "",
+			"Name": "Hair sway"
+		},
+		{
+			"Id": "ParamHemSwing",
+			"GroupId": "",
+			"Name": "Skirt / sleeve ruffle / sash sway"
+		},
+		{
+			"Id": "ParamHairAccessory",
+			"GroupId": "",
+			"Name": "Sunflower + bow + ribbon streamers swing"
+		},
+		{
+			"Id": "ParamWaistAccessory",
+			"GroupId": "",
+			"Name": "Brooch / waist tassel / skirt ornaments swing"
+		},
+		{
+			"Id": "ParamHairAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Hair ornament spring (driven by motion)"
+		},
+		{
+			"Id": "ParamWaistAccessoryPhysics",
+			"GroupId": "",
+			"Name": "Waist ornaments spring (driven by motion)"
+		},
+		{
+			"Id": "ParamBookX",
+			"GroupId": "",
+			"Name": "Book move X (+-120px; +1 toward her)"
+		},
+		{
+			"Id": "ParamBookY",
+			"GroupId": "",
+			"Name": "Book move Y (+1 up 60px, -1 down 160px)"
+		},
+		{
+			"Id": "ParamBookTilt",
+			"GroupId": "",
+			"Name": "Book tilt"
+		},
+		{
+			"Id": "ParamBookSpin",
+			"GroupId": "",
+			"Name": "Book spin (0..1 = one turn)"
+		},
+		{
+			"Id": "ParamBookSquash",
+			"GroupId": "",
+			"Name": "Book squash (-1 flat, +1 tall)"
+		},
+		{
+			"Id": "ParamBookFrame",
+			"GroupId": "",
+			"Name": "Book sprite frame"
+		},
+		{
+			"Id": "ParamEyeLFrame",
+			"GroupId": "",
+			"Name": "Eye L stepped opacity state"
+		},
+		{
+			"Id": "ParamEyeRFrame",
+			"GroupId": "",
+			"Name": "Eye R stepped opacity state"
+		}
+	],
+	"ParameterGroups": [],
+	"Parts": []
+}
