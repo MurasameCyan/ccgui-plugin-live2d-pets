@@ -4,7 +4,9 @@ on:
   push:
     branches: [models]
     paths:
-      - 'ds-h-v3/**'
+      - 'gpt-little/**'
+      - 'gemini-little/**'
+      - 'claude-little/**'
       - '.github/workflows/model-release.yml'
 
 permissions:
@@ -14,13 +16,16 @@ concurrency:
   group: model-runtime-release
   cancel-in-progress: false
 
-env:
-  MODEL_NAME: ds-h-v3
-  MODEL_RELEASE: model-ds-h-v3-20261128
-
 jobs:
   publish:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [gpt-little, gemini-little, claude-little]
+    env:
+      MODEL_NAME: ${{ matrix.model }}
+      MODEL_RELEASE: model-${{ matrix.model }}-20261130
     steps:
       - uses: actions/checkout@v4
 
@@ -93,6 +98,6 @@ jobs:
             "release/$MODEL_NAME-runtime.zip" \
             "release/$MODEL_NAME-runtime.sha256" \
             --target "$GITHUB_SHA" \
-            --title "$MODEL_NAME runtime model (2026-11-28)" \
+            --title "$MODEL_NAME runtime model (2026-11-30)" \
             --notes-file README.md \
             --latest=false
