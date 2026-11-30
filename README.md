@@ -4,7 +4,7 @@
 
 在 CC GUI 界面里放一只可互动的 Live2D 桌宠：跟随当前会话的思考、审批等待、出错、完成与空闲状态；支持摸头、摸手、摸腿、点身体、鼠标跟随、拖动停靠，以及自定义模型和人设。
 
-[English](README.en.md) · [下载插件](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/latest) · [下载 ds-h-v3 模型](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261018/ds-h-v3-runtime.zip)
+[English](README.en.md) · [下载插件](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/latest) · [模型与预览](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/models)
 
 [![CC GUI Live2D 桌宠动态演示：思考、工作、等待、完成与触摸互动](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/main/docs/media/hero.gif)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/main/docs/media/hero.mp4)
 
@@ -69,6 +69,20 @@
   链顺序尝试。非待机状态缺动作时不回退 `Idle`；`done` 只尝试 `Done`。
 - 本地模型不读任意 `file://`。设置里点「浏览」，选择入口后自动授权
   其父目录并填入文件名；纹理、moc/moc3 与动作资源走同一个目录 grant。
+
+### GPT、Gemini、Claude 模型（2026-11-30）
+
+三款模型单独下载，不包含在插件安装包中。预览来自对应发布模型的实际渲染，点击图片查看完整姿态图。
+
+| GPT · 白发龙角与云朵 | Gemini · 紫发猫耳与星星 | Claude · 橙发读书 |
+| --- | --- | --- |
+| [![GPT 分块版姿态预览](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gpt-little-20261130/previews/gpt-little.png)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gpt-little-20261130/previews/gpt-little.png) | [![Gemini 分块版姿态预览](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gemini-little-20261130/previews/gemini-little.png)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gemini-little-20261130/previews/gemini-little.png) | [![Claude 新版眼部与翻书姿态预览](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-claude-little-20261130/previews/claude-little.png)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-claude-little-20261130/previews/claude-little.png) |
+| [下载 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261130/gpt-little-runtime.zip) · [发布与校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gpt-little-20261130) | [下载 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gemini-little-20261130/gemini-little-runtime.zip) · [发布与校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gemini-little-20261130) | [下载 ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-claude-little-20261130/claude-little-runtime.zip) · [发布与校验值](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-claude-little-20261130) |
+| 147 个分块网格，修复采样切口；解压后 30.94 MB | 137 个分块网格，保留星星显隐；解压后 24.95 MB | 新版眼部差分与翻书，非本轮分块版；解压后 11.75 MB |
+
+- 每款 **16 个运行／配置文件、10 条动作**；保留完整同名目录，浏览其中的 `<模型名>.model3.json`。不包含源工程，预览图也不进入模型 ZIP。
+- 配套 `plugin-animation-map.json`、`plugin-spatial-tap.json` 放在入口旁。支持旁文件导入的版本会读取缺失配置块；插件 1.0.16 需手工合入。已有覆盖块不会被自动替换，更新旧模型时应删除旧 `animationMap.thinking` 覆盖项，才能沿用默认 Thinking → Working。
+- 四部位互动使用 Done，结束后恢复状态动作。详细绑定、验证范围与许可边界见 [models 分支 README](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/models)。模型 Release 不改变插件的 Latest。
 
 ### 下载 ds-h-v3 模型
 
@@ -190,4 +204,4 @@ Software License、PixiJS / `@pixi/unsafe-eval` / `pixi-live2d-display` 按 MIT�
 [Live2D 示例模型条款](https://www.live2d.com/eula/live2d-sample-model-terms_cn.html)
 使用（免费商用可，需标注著作权）。
 
-单独分发的 ds-h-v3 模型及素材不自动适用插件代码的 MIT 许可；使用和再分发须遵守素材权利人的授权。
+单独分发的 GPT、Gemini、Claude、ds-h-v3 模型及素材不自动适用插件代码的 MIT 许可；使用和再分发须遵守素材权利人的授权。

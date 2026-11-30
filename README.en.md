@@ -4,7 +4,7 @@
 
 A Live2D pet inside the CC GUI viewport. It follows the active AI session and supports body-part interactions, pointer tracking, draggable placement, persona dialogue, custom models, and motion mappings.
 
-[简体中文](README.md) · [Download the plugin](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/latest) · [Download ds-h-v3](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261018/ds-h-v3-runtime.zip)
+[简体中文](README.md) · [Download the plugin](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/latest) · [Models and previews](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/models)
 
 [![CC GUI Live2D Pets: animated state and interaction showcase](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/main/docs/media/hero.gif)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/main/docs/media/hero.mp4)
 
@@ -65,6 +65,20 @@ Build and packaging run in GitHub Actions. CI invokes `bun run validate` for typ
 - Existing override blocks are preserved **whole**, including empty objects; only missing blocks are imported. Re-browse an existing model to fill missing blocks. No background synchronization occurs. Imported mappings retain the author's intent: `thinking: ["Thinking"]` overrides the default Thinking → Working progression. Cancelling the picker preserves the draft; superseded or cancelled reads cannot modify another model.
 - Users remain responsible for the license terms of custom models.
 
+### GPT, Gemini, and Claude models (2026-11-30)
+
+Download models separately; they are not bundled with the plugin. These previews are actual rendered poses from the corresponding releases. Click an image to view the full pose sheet.
+
+| GPT · Dragon and cloud | Gemini · Cat ears and star | Claude · Reading companion |
+| --- | --- | --- |
+| [![GPT split-model poses](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gpt-little-20261130/previews/gpt-little.png)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gpt-little-20261130/previews/gpt-little.png) | [![Gemini split-model poses](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gemini-little-20261130/previews/gemini-little.png)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-gemini-little-20261130/previews/gemini-little.png) | [![Claude updated eyes and book poses](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-claude-little-20261130/previews/claude-little.png)](https://raw.githubusercontent.com/MurasameCyan/ccgui-plugin-live2d-pets/model-claude-little-20261130/previews/claude-little.png) |
+| [Runtime ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gpt-little-20261130/gpt-little-runtime.zip) · [Release and checksum](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gpt-little-20261130) | [Runtime ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-gemini-little-20261130/gemini-little-runtime.zip) · [Release and checksum](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-gemini-little-20261130) | [Runtime ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-claude-little-20261130/claude-little-runtime.zip) · [Release and checksum](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-claude-little-20261130) |
+| 147 split meshes with corrected sampling seams; 30.94 MB unpacked | 137 split meshes with star visibility preserved; 24.95 MB unpacked | Updated eye variants and book animation, not a new split revision; 11.75 MB unpacked |
+
+- Each model contains **16 runtime/configuration files and 10 motion clips**. Keep the complete named directory and browse its `<model-name>.model3.json`. Editor projects and preview images are excluded from the ZIP.
+- The two `plugin-*.json` sidecars sit beside the entry. Versions supporting sidecar import read missing configuration blocks; plugin 1.0.16 requires manual merging. Existing override blocks are retained. Remove an old `animationMap.thinking` override to use the default Thinking → Working progression.
+- All four body-part interactions use Done and then restore the state motion. See the [models branch README](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/models) for mappings, validation limits, and licensing. Model releases do not replace the plugin's Latest release.
+
 ### Download the ds-h-v3 model
 
 [Runtime ZIP](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261018/ds-h-v3-runtime.zip) · [SHA-256 checksum](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/download/model-ds-h-v3-20261018/ds-h-v3-runtime.sha256) · [Model release](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/releases/tag/model-ds-h-v3-20261018) · [Separate models branch](https://github.com/MurasameCyan/ccgui-plugin-live2d-pets/tree/models)
@@ -109,4 +123,4 @@ Hit areas on fully transparent pose layers do not participate in body-part selec
 
 ## License
 
-Plugin code is MIT. Live2D Cubism Core, PixiJS, pixi-live2d-display, and the curated models remain subject to their upstream licenses and terms; the original notices ship beside the bundled assets. Curated sample models are loaded by URL and are not bundled with the plugin. The separately distributed ds-h-v3 model and artwork are not automatically covered by the plugin's MIT license; usage and redistribution must comply with the rights holder's authorization.
+Plugin code is MIT. Live2D Cubism Core, PixiJS, pixi-live2d-display, and the curated models remain subject to their upstream licenses and terms; the original notices ship beside the bundled assets. Curated sample models are loaded by URL and are not bundled with the plugin. The separately distributed GPT, Gemini, Claude, and ds-h-v3 models and artwork are not automatically covered by the plugin's MIT license; usage and redistribution must comply with the rights holder's authorization.
